@@ -17,7 +17,7 @@ public class CharacterController : MonoBehaviour
     public float moveSpeed = 5f;
 
     private InputAction moveAction;
-    private InputAction crouchAction;
+    private InputAction crouchAction; 
     private InputAction useWeaponAction;
     private Vector2 moveInput;
     private bool isCrouching;
@@ -69,6 +69,18 @@ public class CharacterController : MonoBehaviour
         if (anim != null)
         {
             float speed = Mathf.Abs(moveInput.y);
+            anim.SetFloat("Speed_f", speed);
+            anim.SetBool("Crouch_b", isCrouching);
+            if(isUsingHandgun)
+            {
+                anim.SetInteger("WeaponType_int", 1);
+                handgun.SetActive(true);
+            }
+            else
+            {
+                anim.SetInteger("WeaponType_int", 0);
+                handgun.SetActive(false);
+            }
         }
     }
 }
